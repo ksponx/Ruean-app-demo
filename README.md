@@ -1,70 +1,48 @@
-# LIFF Starter
+# Ruean — Community Living, Connected
 
-LIFF Starter is a good starter template can help you understand how to integrate LIFF into your own development environment.
+**เรือน** — a community-management platform for Thai residential communities (villages & condominiums), organized hierarchically from province → district → sub-district → village/condo.
 
-You can check the source code and modify it to implement some cool stuff with LIFF API.
+This repository contains two self-contained, **no-build** prototypes. Open the HTML files directly, or serve the folder with any static server.
 
-## Getting Start
+## Apps
 
-Install dependencies
+| App | Path | Audience |
+| --- | --- | --- |
+| **Resident app** | [`index.html`](index.html) | Residents & community managers (mobile-first) |
+| **Ops back-office console** | [`admin/index.html`](admin/index.html) | Company HQ staff (desktop) |
 
-```sh
-$ npm ci
+### Resident app (`index.html`)
+Mobile-first community app framed in a phone mockup.
+- **Onboarding & roles** — Community Manager / Household Owner / Household Member, with tel + OTP and LINE login
+- **Feed** — social posts, pinned/urgent announcements, community bot
+- **Services** — marketplace (no fee), home services (+5%), municipality bills (1% aggregator), complaints (PDPA)
+- **Vote** — community elections, one verified vote per household
+- **Report** — monthly summary for managers and households
+- **Manage** (managers only) — approvals, community settings, B2B earnings
+
+### Ops back-office console (`admin/index.html`)
+Desktop operations console for the company running Ruean — a daily working station for HQ staff.
+- **Daily Dashboard** — company KPIs and a "today" action queue
+- **Communities** — all tenant communities, with drilldown
+- **Manager Applications** — approve/reject manager onboarding
+- **Subscriptions & Billing**, **Revenue & Fees**, **Support Tickets**, **Moderation & PDPA**, **Staff & Access**
+- **Role switcher** — Super Admin / Operations / Support / Finance, each with a department-scoped sidebar
+
+### Tenancy rule
+A community manager can only ever manage **their own** community (locked to one `community_id`). HQ staff see all tenants in the back office, scoped by department role. This is enforced visually throughout the console and would be enforced at the database level (row-level tenant isolation) in a real build.
+
+## Run locally
+
+```bash
+python3 -m http.server 4173
+# Resident app:   http://localhost:4173/
+# Back office:    http://localhost:4173/admin/
 ```
 
-You can run local server with:
+## Business model
+- **B2C** — ฿50 / user / month, or ฿600 / year (2 months free)
+- **B2B** — run your own community and earn a revenue share from member subscriptions ("open community" model)
 
-```sh
-$ npm start
-```
+---
 
-## Build & Deploy
-
-### Deploy the app using 'Deploy to Netlify' button
-
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/line/line-liff-v2-starter)
-
-1. Click **Deploy to Netlify** above.
-2. On the "Create New App" page in Netlify, fill in the required information.
-3. Click **Deploy app**.
-
-### Build and deploy the app with Netlify CLI tools
-
-1. Install Netlify CLI tool from npm.
-
-```sh
-$ npm install netlify-cli -g
-```
-
-2. Run following command to build project.
-
-```sh
-$ LIFF_ID="your LIFF ID" npm run build
-```
-
-3. Make sure you have signed in your Netlify account.
-
-```sh
-$ netlify login
-```
-
-4. Deploy to Netlify
-
-```sh
-$ netlify deploy
-```
-
-5. Create your site name and choose the source path `dist` to deploy.
-
-6. You can see the stating(draft) site URL, once you confirm it you can deploy it to production stie.
-
-```sh
-$ netlify deploy --prod
-```
-
-## Demo site
-
-You can also check official site before you trying it.
-
-https://liff-starter.netlify.app
-
+*Interactive prototype — all data is mock. Built from a concept sketch.*

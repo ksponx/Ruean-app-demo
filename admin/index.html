@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ruean Ops — Back Office Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#eef2f0;
+  --panel:#ffffff;
+  --ink:#16241e;
+  --ink-soft:#62736b;
+  --ink-faint:#94a39c;
+  --line:#e4eae6;
+  --line-soft:#eef2f0;
+  --brand:#1f8a70;
+  --brand-dk:#10503e;
+  --brand-deep:#0b3a2c;
+  --brand-soft:#e6f4ef;
+  --accent:#e8a13a;
+  --amber-soft:#fdf3e1;
+  --blue:#3b71f0;
+  --blue-soft:#e9f0ff;
+  --danger:#d6543f;
+  --danger-soft:#fbe8e4;
+  --good:#1f8a70;
+  --line-green:#06c755;
+  --radius:16px;
+  --shadow:0 1px 2px rgba(16,40,30,.04),0 8px 24px -16px rgba(16,40,30,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Plus Jakarta Sans','Noto Sans Thai',system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+.th{font-family:'Noto Sans Thai','Plus Jakarta Sans',sans-serif}
+button{font-family:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+
+/* ---------- shell ---------- */
+.app{display:grid;grid-template-columns:252px 1fr;min-height:100vh}
+
+/* ---------- sidebar ---------- */
+.side{background:linear-gradient(185deg,var(--brand-deep),#082519);color:#cfe0d9;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.side .brand{display:flex;align-items:center;gap:11px;padding:20px 18px 18px}
+.side .lg{width:40px;height:40px;border-radius:12px;background:linear-gradient(150deg,var(--brand),var(--brand-dk));display:grid;place-items:center;box-shadow:0 8px 18px -8px rgba(31,138,112,.9)}
+.side .lg svg{width:23px;height:23px}
+.side .bw{font-weight:800;font-size:18px;color:#fff;letter-spacing:-.3px}
+.side .bw span{color:var(--accent)}
+.side .bsub{font-size:10.5px;color:#7e988c;margin-top:1px;font-weight:600;letter-spacing:.3px}
+.navsec{font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:#5f7a6e;font-weight:700;padding:16px 22px 7px}
+.nav{display:flex;flex-direction:column;gap:1px;padding:0 12px;overflow-y:auto;flex:1}
+.nav button{display:flex;align-items:center;gap:11px;width:100%;background:none;border:none;color:#b7cabf;
+  font-size:13.5px;font-weight:600;padding:10px 12px;border-radius:11px;text-align:left;transition:.13s}
+.nav button:hover{background:rgba(255,255,255,.07);color:#fff}
+.nav button.on{background:rgba(31,138,112,.32);color:#fff}
+.nav button .ni{font-size:16px;width:20px;text-align:center}
+.nav button .badge{margin-left:auto;background:var(--accent);color:#3a2706;font-size:10.5px;font-weight:800;padding:1px 7px;border-radius:999px}
+.nav button .badge.red{background:var(--danger);color:#fff}
+.side .me{margin:10px 12px 14px;padding:11px;background:rgba(255,255,255,.06);border-radius:13px;display:flex;align-items:center;gap:10px}
+.side .me .av{width:34px;height:34px;border-radius:50%;background:linear-gradient(150deg,var(--accent),#c8791f);display:grid;place-items:center;font-weight:800;color:#fff;font-size:13px}
+.side .me .nm{font-size:12.5px;font-weight:700;color:#fff}
+.side .me .rl{font-size:10.5px;color:#8aa498}
+
+/* ---------- main ---------- */
+.main{display:flex;flex-direction:column;min-width:0}
+.topbar{height:62px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:0 26px;position:sticky;top:0;z-index:20}
+.topbar h1{font-size:17px;font-weight:800;letter-spacing:-.3px}
+.topbar h1 small{display:block;font-size:11px;font-weight:600;color:var(--ink-soft);letter-spacing:0}
+.search{margin-left:14px;flex:1;max-width:380px;display:flex;align-items:center;gap:9px;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:9px 13px}
+.search input{border:none;outline:none;background:none;font-family:inherit;font-size:13px;width:100%;color:var(--ink)}
+.topbar .right{margin-left:auto;display:flex;align-items:center;gap:14px}
+.roleswitch{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--ink-soft);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 10px}
+.roleswitch select{border:none;background:none;font-family:inherit;font-weight:700;font-size:12.5px;color:var(--brand-dk);outline:none;cursor:pointer}
+.tbtn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;font-size:16px;position:relative}
+.tbtn .dot{position:absolute;top:8px;right:9px;width:7px;height:7px;border-radius:50%;background:var(--danger);border:2px solid #fff}
+
+.content{padding:24px 26px 50px;overflow-y:auto}
+.view{animation:fade .28s ease}
+@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+
+/* ---------- generic ---------- */
+.grid{display:grid;gap:16px}
+.kpis{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1180px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.kpi .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.kpi .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:18px}
+.kpi b{font-size:27px;font-weight:800;letter-spacing:-.8px;display:block;line-height:1}
+.kpi .lbl{font-size:12px;color:var(--ink-soft);font-weight:600;margin-top:5px}
+.kpi .delta{font-size:11px;font-weight:800;margin-top:8px;display:inline-flex;gap:4px;align-items:center;padding:3px 7px;border-radius:7px}
+.up{color:var(--good);background:var(--brand-soft)}.down{color:var(--danger);background:var(--danger-soft)}.flat{color:var(--ink-soft);background:var(--line-soft)}
+
+.sec{display:flex;align-items:center;justify-content:space-between;margin:26px 2px 13px}
+.sec h2{font-size:15px;font-weight:800;letter-spacing:-.2px}
+.sec h2 small{font-weight:600;color:var(--ink-soft);font-size:12px;margin-left:6px}
+.linkbtn{font-size:12.5px;font-weight:700;color:var(--brand-dk)}
+.col2{display:grid;grid-template-columns:1.55fr 1fr;gap:16px}
+@media(max-width:1080px){.col2{grid-template-columns:1fr}}
+
+/* pills */
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px}
+.p-green{background:var(--brand-soft);color:var(--brand-dk)}
+.p-amber{background:var(--amber-soft);color:#a9711b}
+.p-blue{background:var(--blue-soft);color:#2a55c8}
+.p-red{background:var(--danger-soft);color:#b23b29}
+.p-gray{background:var(--line-soft);color:var(--ink-soft)}
+.dotpill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700}
+.dotpill i{width:7px;height:7px;border-radius:50%;display:inline-block}
+
+/* tables */
+.tablewrap{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--ink-faint);font-weight:700;
+  padding:12px 16px;border-bottom:1px solid var(--line);background:#fafcfb}
+tbody td{padding:13px 16px;border-bottom:1px solid var(--line-soft);vertical-align:middle}
+tbody tr:last-child td{border-bottom:none}
+tbody tr{transition:.1s}
+tbody tr.clk{cursor:pointer}
+tbody tr.clk:hover{background:#f7faf9}
+.cellmain{font-weight:700;font-size:13px}
+.cellsub{font-size:11.5px;color:var(--ink-soft);margin-top:1px}
+.tav{width:30px;height:30px;border-radius:9px;display:inline-grid;place-items:center;font-weight:800;color:#fff;font-size:12px;flex:0 0 30px}
+.tname{display:flex;align-items:center;gap:10px}
+
+/* buttons */
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:700;font-size:12.5px;padding:8px 13px;border-radius:10px;transition:.13s}
+.btn:hover{border-color:var(--brand);color:var(--brand-dk)}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.pri:hover{background:var(--brand-dk);color:#fff}
+.btn.ok{background:var(--brand-soft);border-color:transparent;color:var(--brand-dk)}
+.btn.no{background:var(--danger-soft);border-color:transparent;color:#b23b29}
+.btn.sm{padding:6px 10px;font-size:12px}
+.actcell{display:flex;gap:7px;justify-content:flex-end}
+
+/* queue / list */
+.queue{display:flex;flex-direction:column;gap:0}
+.qitem{display:flex;align-items:center;gap:13px;padding:13px 4px;border-bottom:1px solid var(--line-soft)}
+.qitem:last-child{border-bottom:none}
+.qicon{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:16px;flex:0 0 36px}
+.qitem .qt{font-size:13px;font-weight:700}
+.qitem .qs{font-size:11.5px;color:var(--ink-soft);margin-top:1px}
+.qitem .qmeta{margin-left:auto;text-align:right;flex:0 0 auto}
+
+/* bars chart */
+.chart{display:flex;align-items:flex-end;gap:12px;height:150px;padding-top:10px}
+.chart .bc{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
+.chart .bc .bar{width:100%;max-width:34px;background:linear-gradient(180deg,#2aa888,var(--brand-dk));border-radius:7px 7px 0 0;position:relative;transition:.2s}
+.chart .bc:hover .bar{filter:brightness(1.08)}
+.chart .bc .bv{font-size:10px;font-weight:800;color:var(--brand-dk)}
+.chart .bc small{font-size:10.5px;color:var(--ink-soft);font-weight:700}
+
+/* tenancy callout */
+.callout{display:flex;gap:13px;background:linear-gradient(120deg,var(--brand-soft),#fbf6ea);border:1px solid var(--line);border-radius:14px;padding:15px 17px}
+.callout .ci{font-size:22px}
+.callout h4{font-size:13.5px;font-weight:800}
+.callout p{font-size:12.5px;color:var(--ink-soft);line-height:1.5;margin-top:3px}
+
+/* split rows */
+.srow{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line-soft);font-size:13px}
+.srow:last-child{border-bottom:none}
+.srow .l{display:flex;align-items:center;gap:10px;font-weight:600}
+
+/* drilldown panel */
+.scrim{position:fixed;inset:0;background:rgba(11,40,30,.4);backdrop-filter:blur(2px);z-index:50;opacity:0;pointer-events:none;transition:.2s}
+.scrim.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100vh;width:480px;max-width:94vw;background:var(--panel);z-index:60;
+  box-shadow:-20px 0 60px -30px rgba(0,0,0,.5);transform:translateX(100%);transition:.26s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column}
+.drawer.show{transform:none}
+.dhead{padding:20px 22px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;gap:13px}
+.dhead .x{margin-left:auto;width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:none;font-size:16px}
+.dbody{padding:20px 22px;overflow-y:auto;flex:1}
+.dfoot{padding:15px 22px;border-top:1px solid var(--line);display:flex;gap:10px}
+.dfoot .btn{flex:1;text-align:center}
+.metabox{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:16px 0}
+.metabox .m b{font-size:12px;color:var(--ink-faint);font-weight:700;text-transform:uppercase;letter-spacing:.4px;display:block}
+.metabox .m span{font-size:14px;font-weight:700;display:block;margin-top:3px}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;
+  font-size:13px;font-weight:600;z-index:200;opacity:0;pointer-events:none;transition:.28s;box-shadow:var(--shadow)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(-6px)}
+
+.hier{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--ink-soft);font-weight:600}
+.hier i{color:var(--ink-faint);font-style:normal}
+.mini{font-size:11.5px;color:var(--ink-soft)}
+.bigfig{font-size:30px;font-weight:800;letter-spacing:-1px}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="side">
+    <div class="brand">
+      <div class="lg">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>
+      </div>
+      <div><div class="bw">Ruean<span>.</span> Ops</div><div class="bsub">BACK-OFFICE CONSOLE</div></div>
+    </div>
+    <div class="navsec">Workspace</div>
+    <nav class="nav" id="nav"></nav>
+    <div class="me">
+      <div class="av" id="meAv">N</div>
+      <div><div class="nm" id="meName">Nattapong K.</div><div class="rl" id="meRole">Super Admin · HQ</div></div>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <div class="main">
+    <header class="topbar">
+      <h1 id="pageTitle">Daily Dashboard<small id="pageSub">Tuesday, 29 June 2026 · Bangkok HQ</small></h1>
+      <div class="search">🔍<input placeholder="Search communities, managers, tickets…" /></div>
+      <div class="right">
+        <div class="roleswitch">👤 View as
+          <select id="roleSel" onchange="switchRole(this.value)">
+            <option value="super">Super Admin</option>
+            <option value="ops">Operations</option>
+            <option value="support">Support</option>
+            <option value="finance">Finance</option>
+          </select>
+        </div>
+        <button class="tbtn" onclick="toast('3 new notifications')">🔔<span class="dot"></span></button>
+        <button class="tbtn" title="Open resident app" onclick="window.open('../index.html','_blank')">📱</button>
+      </div>
+    </header>
+    <div class="content"><div id="view" class="view"></div></div>
+  </div>
+</div>
+
+<!-- drawer -->
+<div class="scrim" id="scrim" onclick="closeDrawer()"></div>
+<aside class="drawer" id="drawer"></aside>
+<div id="toast" class="toast"></div>
+
+<script>
+/* ================= data ================= */
+const palette=['#1f8a70','#e8a13a','#3b71f0','#d6543f','#8b5cf6','#0ea5a3','#c2410c'];
+const av=(s,i)=>`<span class="tav" style="background:${palette[i%palette.length]}">${s}</span>`;
+
+const NAV=[
+  {id:'dashboard',ic:'🗂',label:'Daily Dashboard',roles:['super','ops','support','finance']},
+  {id:'communities',ic:'🏘',label:'Communities',roles:['super','ops','support','finance']},
+  {id:'applications',ic:'📨',label:'Manager Applications',badge:'3',roles:['super','ops']},
+  {id:'billing',ic:'💳',label:'Subscriptions & Billing',roles:['super','finance']},
+  {id:'revenue',ic:'💰',label:'Revenue & Fees',roles:['super','finance']},
+  {id:'support',ic:'🎧',label:'Support Tickets',badge:'4',roles:['super','support','ops']},
+  {id:'moderation',ic:'🛡',label:'Moderation & PDPA',badge:'2',badgeRed:true,roles:['super','support']},
+  {id:'staff',ic:'👥',label:'Staff & Access',roles:['super']},
+];
+const ROLE_INFO={
+  super:{name:'Nattapong K.',role:'Super Admin · HQ',av:'N'},
+  ops:{name:'Mali S.',role:'Operations · HQ',av:'M'},
+  support:{name:'Korn P.',role:'Support · HQ',av:'K'},
+  finance:{name:'Ravi T.',role:'Finance · HQ',av:'R'},
+};
+
+const communities=[
+  {id:1,name:'Baan Suan Ruean',type:'Village',prov:'Nonthaburi',dist:'Pak Kret',hh:128,mgr:'Khun Anan Wattana',plan:'Pro',status:'Active',mrr:6400,paid:96,line:true,joined:'Mar 2025'},
+  {id:2,name:'The Base Phaya Thai',type:'Condo',prov:'Bangkok',dist:'Phaya Thai',hh:340,mgr:'Khun Suda Phakdee',plan:'Business',status:'Active',mrr:15300,paid:255,line:true,joined:'Jan 2025'},
+  {id:3,name:'Moo Baan Pruksa 12',type:'Village',prov:'Pathum Thani',dist:'Khlong Luang',hh:210,mgr:'Khun Wichai Sap',plan:'Pro',status:'Active',mrr:9100,paid:182,line:true,joined:'Feb 2025'},
+  {id:4,name:'Lumpini Ville Ratchada',type:'Condo',prov:'Bangkok',dist:'Huai Khwang',hh:156,mgr:'— (recruiting)',plan:'Trial',status:'Onboarding',mrr:0,paid:0,line:false,joined:'Jun 2026'},
+  {id:5,name:'Baan Klang Muang',type:'Village',prov:'Chiang Mai',dist:'Mueang',hh:88,mgr:'Khun Ploy Intra',plan:'Starter',status:'Past due',mrr:2200,paid:44,line:true,joined:'Apr 2025'},
+  {id:6,name:'Ideo Mobi Sukhumvit',type:'Condo',prov:'Bangkok',dist:'Watthana',hh:412,mgr:'Khun Top Charoen',plan:'Business',status:'Active',mrr:18540,paid:309,line:true,joined:'Nov 2024'},
+  {id:7,name:'Baan Fah Greenery',type:'Village',prov:'Rayong',dist:'Mueang',hh:64,mgr:'— (recruiting)',plan:'Trial',status:'Onboarding',mrr:0,paid:0,line:false,joined:'Jun 2026'},
+];
+const applications=[
+  {id:1,who:'Khun Jira Mongkol',comm:'Baan Ratchapruek',type:'Village',loc:'Nonthaburi',hh:95,tel:'+66 89 555 1212',when:'2h ago',note:'Existing committee chairman. Verified house ownership doc attached.'},
+  {id:2,who:'Khun Boon Sawat',comm:'Supalai Park Condo',type:'Condo',loc:'Bangkok · Ratchada',hh:280,tel:'+66 81 777 3434',when:'1d ago',note:'Juristic person manager. Requests Business plan + LINE OA migration.'},
+  {id:3,who:'Khun Nida Phon',comm:'Moo Baan Chaiyaphruek',type:'Village',loc:'Samut Prakan',hh:140,tel:'+66 86 200 9090',when:'2d ago',note:'New committee. Needs onboarding call before approval.'},
+];
+const tickets=[
+  {id:'#4821',subj:'Noise complaint — late night construction',comm:'Baan Suan Ruean',pri:'High',cat:'Complaint',status:'Open',age:'25m',owner:'Korn P.'},
+  {id:'#4820',subj:'PDPA data export request (resident)',comm:'The Base Phaya Thai',pri:'Medium',cat:'PDPA',status:'Open',age:'2h',owner:'Legal queue'},
+  {id:'#4818',subj:'Common-fee payment failed at checkout',comm:'Baan Klang Muang',pri:'High',cat:'Billing',status:'Open',age:'4h',owner:'Ravi T.'},
+  {id:'#4815',subj:'Community bot replied with wrong unit no.',comm:'Ideo Mobi Sukhumvit',pri:'Low',cat:'Bot',status:'Pending',age:'1d',owner:'Korn P.'},
+];
+const moderation=[
+  {id:1,kind:'Marketplace listing',comm:'Moo Baan Pruksa 12',reason:'Suspected spam / off-topic',by:'2 residents',when:'40m ago',text:'ลงขายคอร์สลงทุนคริปโต รับประกันกำไร 300% ต่อเดือน ทักไลน์เลย!!'},
+  {id:2,kind:'Feed comment',comm:'The Base Phaya Thai',reason:'Harassment report',by:'1 resident',when:'3h ago',text:'คอมเมนต์มีถ้อยคำไม่เหมาะสมต่อเพื่อนบ้าน (rep. for review)'},
+];
+const staff=[
+  {nm:'Nattapong K.',role:'Super Admin',dept:'HQ',scope:'All communities',email:'nat@ruean.co'},
+  {nm:'Mali S.',role:'Operations',dept:'Onboarding',scope:'All communities (manage)',email:'mali@ruean.co'},
+  {nm:'Korn P.',role:'Support',dept:'CX',scope:'Tickets & moderation',email:'korn@ruean.co'},
+  {nm:'Ravi T.',role:'Finance',dept:'Finance',scope:'Billing & payouts',email:'ravi@ruean.co'},
+];
+
+/* ================= state / routing ================= */
+let role='super', current='dashboard';
+function buildNav(){
+  const nav=document.getElementById('nav');
+  nav.innerHTML=NAV.filter(n=>n.roles.includes(role)).map(n=>`
+    <button class="${n.id===current?'on':''}" onclick="go('${n.id}')">
+      <span class="ni">${n.ic}</span>${n.label}
+      ${n.badge?`<span class="badge ${n.badgeRed?'red':''}">${n.badge}</span>`:''}
+    </button>`).join('');
+}
+function switchRole(r){
+  role=r; const i=ROLE_INFO[r];
+  document.getElementById('meName').textContent=i.name;
+  document.getElementById('meRole').textContent=i.role;
+  document.getElementById('meAv').textContent=i.av;
+  document.getElementById('roleSel').value=r;
+  if(!NAV.find(n=>n.id===current)?.roles.includes(role)) current='dashboard';
+  buildNav(); go(current);
+  toast('Switched workspace: '+i.role.split('·')[0].trim());
+}
+const TITLES={dashboard:['Daily Dashboard','Tuesday, 29 June 2026 · Bangkok HQ'],communities:['Communities','All tenant communities on Ruean'],
+  applications:['Manager Applications','Review & approve community manager requests'],billing:['Subscriptions & Billing','Plans, MRR, invoices & B2B payouts'],
+  revenue:['Revenue & Fees','Marketplace, services & aggregator income'],support:['Support Tickets','Resident & manager support queue'],
+  moderation:['Moderation & PDPA','Flagged content and data requests'],staff:['Staff & Access','Company employees and access control']};
+function go(id){
+  current=id; buildNav();
+  const t=TITLES[id]; document.getElementById('pageTitle').childNodes[0].nodeValue=t[0];
+  document.getElementById('pageSub').textContent=t[1];
+  document.getElementById('content')?.scrollTo?.(0,0);
+  const v=document.getElementById('view'); v.style.animation='none';void v.offsetWidth;v.style.animation='';
+  v.innerHTML=({dashboard:vDashboard,communities:vCommunities,applications:vApplications,billing:vBilling,
+    revenue:vRevenue,support:vSupport,moderation:vModeration,staff:vStaff})[id]();
+}
+
+/* ================= helpers ================= */
+const baht=n=>'฿'+n.toLocaleString();
+const statusPill=s=>({Active:'p-green',Onboarding:'p-blue','Past due':'p-red',Trial:'p-amber'})[s]||'p-gray';
+const priPill=p=>({High:'p-red',Medium:'p-amber',Low:'p-gray'})[p]||'p-gray';
+const planPill=p=>({Business:'p-green',Pro:'p-blue',Starter:'p-gray',Trial:'p-amber'})[p]||'p-gray';
+
+/* ================= views ================= */
+function vDashboard(){
+  const pendingPay=communities.filter(c=>c.status==='Past due');
+  const onboarding=communities.filter(c=>c.status==='Onboarding');
+  return `
+  <div class="grid kpis">
+    ${kpi('🏘','#e6f4ef','24','Active communities','up','▲ 3 this month')}
+    ${kpi('🏠','#e9f0ff','4,820','Households reached','up','▲ 412')}
+    ${kpi('💰','#fdf3e1','฿412,800','Monthly recurring rev','up','▲ 9.4%')}
+    ${kpi('⚠️','#fbe8e4','11','Items need attention','down','3 overdue')}
+  </div>
+
+  <div class="col2" style="margin-top:18px">
+    <div>
+      <div class="sec"><h2>Your queue today <small>${ROLE_INFO[role].role}</small></h2><span class="linkbtn">Clear all</span></div>
+      <div class="card">
+        <div class="queue">
+          ${qitem('📨','#e9f0ff','3 manager applications waiting','Oldest: Khun Nida · 2 days','applications','Review')}
+          ${qitem('🎧','#fbe8e4','2 high-priority support tickets','Noise complaint · SLA 25m left','support','Open')}
+          ${qitem('🛡','#fdf3e1','2 items flagged for moderation','Crypto spam in Pruksa 12 marketplace','moderation','Review')}
+          ${qitem('💳','#e6f4ef','1 community past due','Baan Klang Muang · ฿2,200 · 6 days','billing','Chase')}
+          ${qitem('🟢','#e9fbef','2 communities pending LINE setup','Lumpini Ville, Baan Fah Greenery','communities','Set up')}
+        </div>
+      </div>
+
+      <div class="sec"><h2>MRR — last 6 months</h2><span class="pill p-green">+38% YTD</span></div>
+      <div class="card">
+        <div class="chart">
+          ${[298,322,351,368,392,413].map((v,i)=>`<div class="bc"><span class="bv">฿${v}k</span>
+            <div class="bar" style="height:${(v/413*100)}%"></div><small>${['Jan','Feb','Mar','Apr','May','Jun'][i]}</small></div>`).join('')}
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec"><h2>Needs attention</h2></div>
+      <div class="card" style="padding:8px 18px">
+        ${pendingPay.map(c=>`<div class="srow"><div class="l">${av(c.name[0],c.id)}<div><div style="font-weight:700">${c.name}</div><div class="mini">Past due · ${baht(c.mrr)}/mo</div></div></div><span class="pill p-red">Chase</span></div>`).join('')}
+        ${onboarding.map(c=>`<div class="srow"><div class="l">${av(c.name[0],c.id)}<div><div style="font-weight:700">${c.name}</div><div class="mini">Onboarding · no manager yet</div></div></div><span class="pill p-blue">Assist</span></div>`).join('')}
+      </div>
+
+      <div class="sec"><h2>This month at a glance</h2></div>
+      <div class="card">
+        <div class="srow"><div class="l">🆕 New communities</div><b>3</b></div>
+        <div class="srow"><div class="l">👥 New subscribers</div><b>+412</b></div>
+        <div class="srow"><div class="l">💸 Churned</div><b style="color:var(--danger)">8</b></div>
+        <div class="srow"><div class="l">🎧 Tickets resolved</div><b>96 / 104</b></div>
+        <div class="srow"><div class="l">⏱ Avg. first response</div><b>22 min</b></div>
+      </div>
+
+      <div class="callout" style="margin-top:16px">
+        <span class="ci">🔐</span>
+        <div><h4>Tenancy rule in effect</h4>
+        <p>Community managers can only manage <b>their own</b> community. HQ staff see all tenants here, scoped by department role.</p></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function vCommunities(){
+  return `
+  <div class="grid kpis" style="grid-template-columns:repeat(4,1fr)">
+    ${kpi('🏘','#e6f4ef','24','Total communities','flat','')}
+    ${kpi('✅','#e6f4ef','20','Active','up','')}
+    ${kpi('🚀','#e9f0ff','3','Onboarding','flat','')}
+    ${kpi('⚠️','#fbe8e4','1','Past due','down','')}
+  </div>
+  <div class="sec"><h2>All communities <small>${communities.length} shown</small></h2>
+    <button class="btn pri" onclick="toast('New community wizard (demo)')">+ Onboard community</button></div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Community</th><th>Type / Location</th><th>Households</th><th>Manager</th><th>Plan</th><th>MRR</th><th>LINE</th><th>Status</th></tr></thead>
+      <tbody>
+        ${communities.map(c=>`<tr class="clk" onclick="openCommunity(${c.id})">
+          <td><div class="tname">${av(c.name[0],c.id)}<div><div class="cellmain">${c.name}</div><div class="cellsub">Since ${c.joined}</div></div></div></td>
+          <td><div class="cellmain" style="font-weight:600">${c.type}</div><div class="hier">${c.prov} <i>›</i> ${c.dist}</div></td>
+          <td><b>${c.hh}</b></td>
+          <td>${c.mgr.startsWith('—')?`<span class="p-gray pill">recruiting</span>`:c.mgr}</td>
+          <td><span class="pill ${planPill(c.plan)}">${c.plan}</span></td>
+          <td><b>${c.mrr?baht(c.mrr):'—'}</b></td>
+          <td>${c.line?'🟢':'<span class="mini">—</span>'}</td>
+          <td><span class="pill ${statusPill(c.status)}">${c.status}</span></td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+  </div>
+  <div class="callout" style="margin-top:16px"><span class="ci">🔐</span>
+    <div><h4>Why managers don't appear here on their own login</h4>
+    <p>This console is HQ-only. When a community manager signs into the Ruean app, their account is locked to a single <b>community_id</b> — they can never view or edit another community's residents, billing, or data.</p></div>
+  </div>`;
+}
+
+function vApplications(){
+  return `
+  <div class="callout"><span class="ci">📨</span>
+    <div><h4>Manager onboarding pipeline</h4>
+    <p>A resident applies to run a community → HQ verifies ownership/juristic docs → on approval, an account is created <b>scoped to that one community</b>, and an OTP invite is sent.</p></div></div>
+  <div class="sec"><h2>Pending applications <small>${applications.length}</small></h2></div>
+  <div id="appList" class="tablewrap">
+    <table>
+      <thead><tr><th>Applicant</th><th>Community</th><th>Households</th><th>Contact</th><th>Submitted</th><th></th></tr></thead>
+      <tbody>
+        ${applications.map(a=>`<tr id="app${a.id}">
+          <td><div class="tname">${av(a.who.split(' ')[1][0],a.id+2)}<div><div class="cellmain">${a.who}</div><div class="cellsub">${a.type}</div></div></div></td>
+          <td><div class="cellmain" style="font-weight:600">${a.comm}</div><div class="hier">${a.loc}</div></td>
+          <td><b>${a.hh}</b></td>
+          <td class="mini">${a.tel}</td>
+          <td class="mini">${a.when}</td>
+          <td><div class="actcell">
+            <button class="btn sm" onclick="openApp(${a.id})">Details</button>
+            <button class="btn no sm" onclick="decideApp(${a.id},false)">Reject</button>
+            <button class="btn ok sm" onclick="decideApp(${a.id},true)">Approve</button>
+          </div></td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+function vBilling(){
+  return `
+  <div class="grid kpis">
+    ${kpi('💰','#e6f4ef','฿412,800','MRR','up','▲ 9.4%')}
+    ${kpi('📈','#e6f4ef','฿4.95M','ARR (run-rate)','up','')}
+    ${kpi('👥','#e9f0ff','8,256','Paid subscribers','up','▲ 412')}
+    ${kpi('📉','#fbe8e4','2.1%','Monthly churn','down','▼ 0.4%')}
+  </div>
+  <div class="col2" style="margin-top:18px">
+    <div>
+      <div class="sec"><h2>Recent invoices</h2><span class="linkbtn">Export CSV</span></div>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Community</th><th>Plan</th><th>Amount</th><th>Period</th><th>Status</th></tr></thead>
+        <tbody>
+          ${invRow('Ideo Mobi Sukhumvit',6,'Business',18540,'Paid')}
+          ${invRow('The Base Phaya Thai',2,'Business',15300,'Paid')}
+          ${invRow('Moo Baan Pruksa 12',3,'Pro',9100,'Paid')}
+          ${invRow('Baan Suan Ruean',1,'Pro',6400,'Paid')}
+          ${invRow('Baan Klang Muang',5,'Starter',2200,'Failed')}
+        </tbody></table></div>
+    </div>
+    <div>
+      <div class="sec"><h2>Plans</h2></div>
+      <div class="card">
+        ${planRow('Starter','Up to 100 households','฿50/user/mo','p-gray')}
+        ${planRow('Pro','Up to 250 households · bot + LINE','฿50/user/mo','p-blue')}
+        ${planRow('Business','Unlimited · juristic tools','Custom','p-green')}
+        <div class="srow"><div class="l">🎁 Annual</div><span class="mini">฿600/yr — 2 months free</span></div>
+      </div>
+      <div class="sec"><h2>B2B payouts due</h2><span class="pill p-amber">3 pending</span></div>
+      <div class="card">
+        <p class="mini" style="margin-bottom:10px">Communities earn a revenue share when they grow paid members ("open community" model).</p>
+        ${payoutRow('Ideo Mobi Sukhumvit',6,3708)}
+        ${payoutRow('The Base Phaya Thai',2,3060)}
+        ${payoutRow('Moo Baan Pruksa 12',3,1820)}
+        <button class="btn pri" style="width:100%;margin-top:12px" onclick="toast('Payout batch approved ✅')">Approve all payouts</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function vRevenue(){
+  return `
+  <div class="callout"><span class="ci">💰</span><div><h4>Revenue streams</h4>
+    <p>Subscriptions are the core. Marketplace is <b>free</b> (growth driver); home services add <b>5%</b>; municipality bill payments run through a <b>1%</b> aggregator.</p></div></div>
+  <div class="grid kpis" style="margin-top:16px">
+    ${kpi('💳','#e6f4ef','฿412,800','Subscriptions','up','core MRR')}
+    ${kpi('🔧','#fdf3e1','฿42,000','Service fees (5%)','up','GMV ฿840k')}
+    ${kpi('🧾','#e9f0ff','฿34,000','Aggregator (1%)','up','GMV ฿3.4M')}
+    ${kpi('🛒','#eef2f0','฿0','Marketplace fee','flat','GMV ฿2.1M')}
+  </div>
+  <div class="sec"><h2>Total platform revenue — last 6 months</h2><span class="pill p-green">฿488,800 in June</span></div>
+  <div class="card">
+    <div class="chart">
+      ${[372,398,421,447,468,489].map((v,i)=>`<div class="bc"><span class="bv">฿${v}k</span>
+        <div class="bar" style="height:${(v/489*100)}%"></div><small>${['Jan','Feb','Mar','Apr','May','Jun'][i]}</small></div>`).join('')}
+    </div>
+  </div>
+  <div class="col2" style="margin-top:18px">
+    <div class="card"><div class="sec" style="margin:0 0 8px"><h2>GMV by service line</h2></div>
+      ${gmvRow('🔧 Home services','฿840,000','5% → ฿42,000',84)}
+      ${gmvRow('🧾 Municipality bills','฿3,400,000','1% → ฿34,000',100)}
+      ${gmvRow('🛒 Marketplace','฿2,100,000','no fee (growth)',62)}
+    </div>
+    <div class="card"><div class="sec" style="margin:0 0 8px"><h2>Take rate</h2></div>
+      <div class="srow"><div class="l">Blended take rate</div><b>1.3%</b></div>
+      <div class="srow"><div class="l">Subscription % of revenue</div><b>84%</b></div>
+      <div class="srow"><div class="l">Transaction fees % of revenue</div><b>16%</b></div>
+      <div class="srow"><div class="l">Rev. per household</div><b>฿101 / mo</b></div>
+    </div>
+  </div>`;
+}
+
+function vSupport(){
+  return `
+  <div class="grid kpis">
+    ${kpi('🎧','#fbe8e4','4','Open tickets','flat','')}
+    ${kpi('⏱','#e6f4ef','22m','Avg first response','up','within SLA')}
+    ${kpi('✅','#e6f4ef','96','Resolved this month','up','')}
+    ${kpi('😊','#e9f0ff','4.7/5','CSAT','up','▲ 0.2')}
+  </div>
+  <div class="sec"><h2>Open queue</h2><span class="linkbtn">My tickets only</span></div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>ID</th><th>Subject</th><th>Community</th><th>Category</th><th>Priority</th><th>Age</th><th>Owner</th><th></th></tr></thead>
+    <tbody>
+      ${tickets.map(t=>`<tr>
+        <td class="cellmain">${t.id}</td>
+        <td><div class="cellmain" style="font-weight:600">${t.subj}</div></td>
+        <td class="mini">${t.comm}</td>
+        <td><span class="pill p-gray">${t.cat}</span></td>
+        <td><span class="pill ${priPill(t.pri)}">${t.pri}</span></td>
+        <td class="mini">${t.age}</td>
+        <td class="mini">${t.owner}</td>
+        <td><div class="actcell"><button class="btn sm" onclick="toast('Opening ${t.id}…')">Open</button>
+          <button class="btn ok sm" onclick="this.closest('tr').style.opacity=.4;toast('${t.id} resolved ✅')">Resolve</button></div></td>
+      </tr>`).join('')}
+    </tbody></table></div>
+  <div class="callout" style="margin-top:16px"><span class="ci">🔒</span><div><h4>PDPA-aware support</h4>
+    <p>Resident personal data is masked by default. Accessing full records is logged per agent and limited to the ticket's own community.</p></div></div>`;
+}
+
+function vModeration(){
+  return `
+  <div class="sec"><h2>Flagged content <small>${moderation.length} pending</small></h2></div>
+  ${moderation.map(m=>`<div class="card" id="mod${m.id}" style="margin-bottom:14px">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:11px">
+      <span class="pill p-amber">${m.kind}</span><span class="mini">${m.comm} · flagged by ${m.by} · ${m.when}</span>
+      <span class="pill p-red" style="margin-left:auto">${m.reason}</span></div>
+    <div class="th" style="background:#fafcfb;border:1px solid var(--line);border-radius:11px;padding:13px;font-size:13.5px;line-height:1.5;color:#2a352f">"${m.text}"</div>
+    <div style="display:flex;gap:9px;margin-top:13px">
+      <button class="btn no" onclick="document.getElementById('mod${m.id}').style.opacity=.45;toast('Content removed & manager notified')">Remove content</button>
+      <button class="btn" onclick="document.getElementById('mod${m.id}').style.opacity=.45;toast('Kept — flag dismissed')">Keep / dismiss</button>
+      <button class="btn" style="margin-left:auto" onclick="toast('Resident warning sent')">Warn author</button>
+    </div></div>`).join('')}
+  <div class="sec"><h2>PDPA data requests</h2></div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Request</th><th>Community</th><th>Type</th><th>Due</th><th></th></tr></thead>
+    <tbody>
+      <tr><td class="cellmain">Resident #2293 export</td><td class="mini">The Base Phaya Thai</td><td><span class="pill p-blue">Access</span></td><td class="mini">in 28 days</td><td><div class="actcell"><button class="btn sm" onclick="toast('Export prepared')">Prepare export</button></div></td></tr>
+      <tr><td class="cellmain">Resident #1844 erasure</td><td class="mini">Baan Suan Ruean</td><td><span class="pill p-red">Erasure</span></td><td class="mini">in 12 days</td><td><div class="actcell"><button class="btn sm" onclick="toast('Erasure scheduled')">Process</button></div></td></tr>
+    </tbody></table></div>`;
+}
+
+function vStaff(){
+  return `
+  <div class="callout"><span class="ci">🛡</span><div><h4>Two separate worlds of access</h4>
+    <p><b>HQ staff</b> (below) work across all tenants, scoped by department. <b>Community managers</b> are tenant users locked to one community — they never reach this console.</p></div></div>
+  <div class="sec"><h2>HQ staff <small>${staff.length}</small></h2><button class="btn pri" onclick="toast('Invite staff (demo)')">+ Invite staff</button></div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Name</th><th>Role</th><th>Department</th><th>Access scope</th><th>Email</th></tr></thead>
+    <tbody>
+      ${staff.map((s,i)=>`<tr>
+        <td><div class="tname">${av(s.nm[0],i)}<div class="cellmain">${s.nm}</div></div></td>
+        <td><span class="pill ${({['Super Admin']:'p-green',Operations:'p-blue',Support:'p-amber',Finance:'p-gray'})[s.role]}">${s.role}</span></td>
+        <td class="mini">${s.dept}</td><td>${s.scope}</td><td class="mini">${s.email}</td>
+      </tr>`).join('')}
+    </tbody></table></div>
+  <div class="sec"><h2>Role permissions matrix</h2></div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Capability</th><th>Super</th><th>Ops</th><th>Support</th><th>Finance</th></tr></thead>
+    <tbody>
+      ${permRow('View all communities',1,1,1,1)}
+      ${permRow('Approve manager applications',1,1,0,0)}
+      ${permRow('Edit billing & approve payouts',1,0,0,1)}
+      ${permRow('Handle tickets & moderation',1,0,1,0)}
+      ${permRow('Manage HQ staff & roles',1,0,0,0)}
+      ${permRow('Manage a single community',0,0,0,0,'Managers only')}
+    </tbody></table></div>`;
+}
+
+/* ================= component helpers ================= */
+function kpi(ic,bg,val,lbl,dir,delta){
+  return `<div class="card kpi"><div class="top"><div class="ic" style="background:${bg}">${ic}</div>
+    ${delta?`<span class="delta ${dir}">${delta}</span>`:''}</div>
+    <b>${val}</b><div class="lbl">${lbl}</div></div>`;
+}
+function qitem(ic,bg,t,s,target,cta){
+  return `<div class="qitem"><div class="qicon" style="background:${bg}">${ic}</div>
+    <div><div class="qt">${t}</div><div class="qs">${s}</div></div>
+    <div class="qmeta"><button class="btn sm" onclick="go('${target}')">${cta}</button></div></div>`;
+}
+function invRow(name,id,plan,amt,st){
+  return `<tr><td><div class="tname">${av(name[0],id)}<div class="cellmain">${name}</div></div></td>
+    <td><span class="pill ${planPill(plan)}">${plan}</span></td><td><b>${baht(amt)}</b></td>
+    <td class="mini">Jun 2026</td><td><span class="pill ${st==='Paid'?'p-green':'p-red'}">${st}</span></td></tr>`;
+}
+function planRow(nm,desc,price,cls){
+  return `<div class="srow"><div class="l"><span class="pill ${cls}">${nm}</span><span class="mini">${desc}</span></div><b>${price}</b></div>`;
+}
+function payoutRow(nm,id,amt){
+  return `<div class="srow"><div class="l">${av(nm[0],id)}<span style="font-weight:700">${nm}</span></div>
+    <div style="display:flex;align-items:center;gap:9px"><b>${baht(amt)}</b><button class="btn ok sm" onclick="this.closest('.srow').style.opacity=.4;toast('Paid ✅')">Pay</button></div></div>`;
+}
+function gmvRow(label,gmv,fee,pct){
+  return `<div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:6px"><span>${label}</span><span class="mini">${gmv} · <b style="color:var(--brand-dk)">${fee}</b></span></div>
+    <div style="height:8px;background:var(--line-soft);border-radius:99px;overflow:hidden"><i style="display:block;height:100%;width:${pct}%;background:var(--brand);border-radius:99px"></i></div></div>`;
+}
+function permRow(cap,...vals){
+  const note=typeof vals[vals.length-1]==='string'?vals.pop():null;
+  return `<tr><td class="cellmain" style="font-weight:600">${cap}</td>${vals.map(v=>`<td>${v?'<span style="color:var(--brand)">✔</span>':'<span style="color:var(--ink-faint)">—</span>'}</td>`).join('')}${note?`<td colspan="${4-vals.length}" class="mini">${note}</td>`:''}</tr>`;
+}
+
+/* ================= drawer / drilldown ================= */
+function openDrawer(html){document.getElementById('drawer').innerHTML=html;document.getElementById('drawer').classList.add('show');document.getElementById('scrim').classList.add('show');}
+function closeDrawer(){document.getElementById('drawer').classList.remove('show');document.getElementById('scrim').classList.remove('show');}
+function openCommunity(id){
+  const c=communities.find(x=>x.id===id);
+  openDrawer(`
+    <div class="dhead">${av(c.name[0],c.id)}
+      <div><div style="font-size:16px;font-weight:800">${c.name}</div>
+      <div class="hier" style="margin-top:3px">${c.type} · ${c.prov} <i>›</i> ${c.dist}</div></div>
+      <button class="x" onclick="closeDrawer()">✕</button></div>
+    <div class="dbody">
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill ${statusPill(c.status)}">${c.status}</span>
+        <span class="pill ${planPill(c.plan)}">${c.plan} plan</span>${c.line?'<span class="pill p-green">🟢 LINE connected</span>':'<span class="pill p-gray">LINE not set up</span>'}</div>
+      <div class="metabox">
+        <div class="m"><b>Households</b><span>${c.hh}</span></div>
+        <div class="m"><b>Paid members</b><span>${c.paid}</span></div>
+        <div class="m"><b>MRR</b><span>${c.mrr?baht(c.mrr):'—'}</span></div>
+        <div class="m"><b>Member since</b><span>${c.joined}</span></div>
+      </div>
+      <div class="sec" style="margin:6px 0 10px"><h2 style="font-size:13px">Community manager</h2></div>
+      ${c.mgr.startsWith('—')
+        ? `<div class="callout"><span class="ci">🚀</span><div><h4>No manager yet</h4><p>This community is onboarding. Assign or invite a manager to activate it.</p></div></div>`
+        : `<div class="card" style="box-shadow:none">${`<div class="tname">${av(c.mgr.split(' ')[1][0],c.id+1)}<div><div class="cellmain">${c.mgr}</div><div class="cellsub">🔒 Scoped to this community only</div></div></div>`}</div>`}
+      <div class="sec" style="margin:18px 0 10px"><h2 style="font-size:13px">Activity (30d)</h2></div>
+      <div class="card" style="box-shadow:none;padding:8px 16px">
+        <div class="srow"><div class="l">📣 Announcements</div><b>14</b></div>
+        <div class="srow"><div class="l">💬 Feed posts</div><b>${Math.round(c.hh*1.8)}</b></div>
+        <div class="srow"><div class="l">🧾 Fees collected</div><b>${baht(c.hh*1350)}</b></div>
+        <div class="srow"><div class="l">🎧 Open tickets</div><b>${id===1?1:id===6?1:0}</b></div>
+      </div>
+    </div>
+    <div class="dfoot">
+      <button class="btn no" onclick="toast('Suspend flow (demo)')">Suspend</button>
+      <button class="btn pri" onclick="toast('Opening community console (scoped view)')">Open scoped console ↗</button>
+    </div>`);
+}
+function openApp(id){
+  const a=applications.find(x=>x.id===id);
+  openDrawer(`
+    <div class="dhead">${av(a.who.split(' ')[1][0],a.id+2)}
+      <div><div style="font-size:16px;font-weight:800">${a.who}</div><div class="mini">applying to manage</div></div>
+      <button class="x" onclick="closeDrawer()">✕</button></div>
+    <div class="dbody">
+      <div class="bigfig">${a.comm}</div><div class="hier" style="margin-top:4px">${a.type} · ${a.loc}</div>
+      <div class="metabox">
+        <div class="m"><b>Households</b><span>${a.hh}</span></div>
+        <div class="m"><b>Contact</b><span>${a.tel}</span></div>
+        <div class="m"><b>Submitted</b><span>${a.when}</span></div>
+        <div class="m"><b>Suggested plan</b><span>${a.hh>250?'Business':'Pro'}</span></div>
+      </div>
+      <div class="card" style="box-shadow:none"><b style="font-size:12.5px">Reviewer note</b><p class="mini" style="margin-top:6px;line-height:1.5">${a.note}</p></div>
+      <div class="card" style="box-shadow:none;margin-top:12px"><b style="font-size:12.5px">Verification checklist</b>
+        <div class="srow"><div class="l">📄 Ownership / juristic doc</div><span class="pill p-green">Uploaded</span></div>
+        <div class="srow"><div class="l">📞 Phone verified (OTP)</div><span class="pill p-green">Verified</span></div>
+        <div class="srow"><div class="l">🏘 Community not already claimed</div><span class="pill p-green">Clear</span></div>
+      </div>
+      <div class="callout" style="margin-top:14px"><span class="ci">🔐</span><div><h4>On approval</h4><p>A manager account is created and <b>locked to ${a.comm}</b>. An OTP invite is sent to ${a.tel}.</p></div></div>
+    </div>
+    <div class="dfoot">
+      <button class="btn no" onclick="decideApp(${a.id},false)">Reject</button>
+      <button class="btn pri" onclick="decideApp(${a.id},true)">Approve & create</button>
+    </div>`);
+}
+function decideApp(id,ok){
+  const row=document.getElementById('app'+id); if(row){row.style.transition='.3s';row.style.opacity='0';setTimeout(()=>row.remove(),300);}
+  closeDrawer();
+  toast(ok?'Approved ✅ Manager account created & OTP invite sent':'Application rejected');
+}
+
+/* ================= toast ================= */
+let tT;
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('show'),2000);}
+
+/* ================= boot ================= */
+buildNav(); go('dashboard');
+</script>
+</body>
+</html>

@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ruean — Community Living, Connected</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#0e1512;
+  --panel:#ffffff;
+  --ink:#16241e;
+  --ink-soft:#5b6b64;
+  --line:#e7ede9;
+  --brand:#1f8a70;        /* ruean teal-green */
+  --brand-dk:#166953;
+  --brand-soft:#e6f4ef;
+  --accent:#e8a13a;       /* warm amber */
+  --line-green:#06c755;   /* LINE brand */
+  --danger:#d65745;
+  --shadow:0 22px 60px -28px rgba(8,40,30,.55);
+  --radius:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:'Plus Jakarta Sans','Noto Sans Thai',system-ui,sans-serif;
+  background:
+    radial-gradient(1200px 700px at 12% -8%, #16352b 0%, transparent 55%),
+    radial-gradient(1000px 700px at 110% 10%, #1d4a3b 0%, transparent 50%),
+    var(--bg);
+  color:#dce8e2;
+  min-height:100%;
+  -webkit-font-smoothing:antialiased;
+}
+.th{font-family:'Noto Sans Thai','Plus Jakarta Sans',sans-serif}
+
+/* ---------- layout shell ---------- */
+.wrap{
+  max-width:1180px;margin:0 auto;padding:34px 24px 60px;
+  display:grid;grid-template-columns:1fr 392px;gap:46px;align-items:start;
+}
+@media(max-width:980px){ .wrap{grid-template-columns:1fr;gap:34px} .pitch{order:2} }
+
+/* ---------- pitch column ---------- */
+.brandrow{display:flex;align-items:center;gap:13px;margin-bottom:26px}
+.logo{
+  width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+  background:linear-gradient(150deg,var(--brand) 0%,var(--brand-dk) 100%);
+  box-shadow:0 10px 24px -10px rgba(31,138,112,.8);
+}
+.logo svg{width:26px;height:26px}
+.wordmark{font-weight:800;font-size:25px;letter-spacing:-.5px;color:#fff}
+.wordmark span{color:var(--accent)}
+.tagline{font-size:12.5px;color:#8fa79c;margin-top:1px;font-weight:500}
+
+.pitch h1{
+  font-size:40px;line-height:1.08;letter-spacing:-1.2px;color:#fff;font-weight:800;
+  margin-bottom:16px;
+}
+.pitch h1 em{font-style:normal;color:var(--accent)}
+.lead{font-size:16px;line-height:1.6;color:#a9c0b7;max-width:50ch}
+.hier{
+  margin:26px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12.5px;font-weight:600;
+}
+.hier .node{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);
+  padding:7px 12px;border-radius:999px;color:#cfe0d9}
+.hier .arr{color:#5e756b}
+.hier .leaf{background:var(--brand-soft);color:var(--brand-dk);border-color:transparent}
+
+.featgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.feat{
+  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);
+  border-radius:16px;padding:15px 15px 14px;transition:.18s;
+}
+.feat:hover{background:rgba(255,255,255,.08);transform:translateY(-2px)}
+.feat .ico{font-size:19px;margin-bottom:8px;display:block}
+.feat h4{font-size:14px;color:#eaf3ef;margin-bottom:3px;font-weight:700}
+.feat p{font-size:12px;color:#92a9a0;line-height:1.45}
+.feat .tag{display:inline-block;margin-top:8px;font-size:10.5px;font-weight:700;
+  padding:3px 8px;border-radius:6px;background:var(--brand-soft);color:var(--brand-dk)}
+.feat .tag.amber{background:rgba(232,161,58,.18);color:#e8a13a}
+.feat .tag.line{background:rgba(6,199,85,.16);color:#1ec46a}
+
+.bizcard{
+  margin-top:22px;background:linear-gradient(135deg,rgba(31,138,112,.16),rgba(232,161,58,.08));
+  border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:18px 20px;
+}
+.bizcard h4{font-size:12px;letter-spacing:.5px;text-transform:uppercase;color:#9fc7b8;margin-bottom:12px}
+.bizrow{display:flex;gap:22px;flex-wrap:wrap}
+.biz b{display:block;font-size:22px;color:#fff;font-weight:800;letter-spacing:-.5px}
+.biz small{font-size:11.5px;color:#9bb3aa}
+
+/* ---------- phone ---------- */
+.phonecol{position:sticky;top:30px}
+.phone{
+  width:392px;height:812px;background:#000;border-radius:46px;padding:11px;
+  box-shadow:var(--shadow),0 0 0 2px #1c2622, inset 0 0 0 2px #2a3833;
+  position:relative;
+}
+.screen{
+  width:100%;height:100%;background:#f4f7f5;border-radius:36px;overflow:hidden;
+  position:relative;display:flex;flex-direction:column;color:var(--ink);
+}
+.notch{position:absolute;top:13px;left:50%;transform:translateX(-50%);width:120px;height:30px;
+  background:#000;border-radius:18px;z-index:60}
+
+/* status bar */
+.status{height:44px;flex:0 0 44px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 26px 0 28px;font-size:13px;font-weight:700;color:var(--ink);position:relative;z-index:5}
+.status .r{display:flex;gap:6px;align-items:center;font-size:12px}
+
+/* app header */
+.appbar{flex:0 0 auto;padding:6px 18px 12px;display:flex;align-items:center;justify-content:space-between;
+  background:var(--panel);border-bottom:1px solid var(--line)}
+.appbar .ttl{font-weight:800;font-size:18px;letter-spacing:-.3px;display:flex;align-items:center;gap:8px}
+.appbar .ttl .dot{width:9px;height:9px;border-radius:50%;background:var(--brand)}
+.appbar .icons{display:flex;gap:14px;color:var(--ink-soft)}
+.appbar .icons span{cursor:pointer;font-size:17px}
+
+/* scroll body */
+.body{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;background:#f4f7f5}
+.body::-webkit-scrollbar{width:0}
+.view{padding:16px 16px 26px;animation:fade .32s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* generic ui */
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px;margin-bottom:13px}
+.muted{color:var(--ink-soft)}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--brand-soft);color:var(--brand-dk)}
+.pill.amber{background:rgba(232,161,58,.16);color:#b9791e}
+.pill.gray{background:#eef2f0;color:#5b6b64}
+.pill.red{background:#fbe7e3;color:#bb4633}
+.btn{appearance:none;border:none;cursor:pointer;font-family:inherit;font-weight:700;font-size:14px;
+  padding:13px 16px;border-radius:14px;background:var(--brand);color:#fff;width:100%;transition:.15s}
+.btn:hover{background:var(--brand-dk)}
+.btn:active{transform:scale(.985)}
+.btn.ghost{background:#eef3f1;color:var(--ink)}
+.btn.line{background:var(--line-green)}
+.btn.sm{width:auto;padding:9px 14px;font-size:12.5px;border-radius:11px}
+.row{display:flex;gap:10px;align-items:center}
+.spread{display:flex;justify-content:space-between;align-items:center}
+.sectitle{font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--ink-soft);margin:4px 2px 11px}
+
+/* avatars */
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;font-size:14px;flex:0 0 40px}
+
+/* ---------- login ---------- */
+.login{height:100%;display:flex;flex-direction:column;justify-content:flex-end;
+  background:linear-gradient(180deg,#1f8a70 0%, #166953 60%, #0f4d3c 100%);position:relative;overflow:hidden}
+.login .deco{position:absolute;inset:0;opacity:.16;background-image:radial-gradient(circle at 80% 18%,#fff 0,transparent 8%),radial-gradient(circle at 18% 30%,#fff 0,transparent 5%)}
+.login .hero{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;text-align:center;padding:0 30px;z-index:2}
+.login .hero .biglogo{width:74px;height:74px;border-radius:22px;background:rgba(255,255,255,.16);display:grid;place-items:center;margin-bottom:18px;backdrop-filter:blur(4px)}
+.login .hero h2{font-size:30px;font-weight:800;letter-spacing:-.5px}
+.login .hero p{margin-top:8px;font-size:14px;color:#d7 efe4;color:#d9efe5;max-width:26ch;line-height:1.5}
+.sheet{background:#fff;border-radius:30px 30px 0 0;padding:24px 22px 30px;z-index:2}
+.sheet h3{font-size:18px;font-weight:800;margin-bottom:4px}
+.sheet .sub{font-size:13px;color:var(--ink-soft);margin-bottom:18px}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:12px;font-weight:700;color:var(--ink-soft);margin-bottom:6px}
+.field .inp{display:flex;align-items:center;gap:9px;border:1.5px solid var(--line);border-radius:13px;padding:12px 13px;background:#fafdfb}
+.field .inp:focus-within{border-color:var(--brand);background:#fff}
+.field .inp .cc{font-weight:700;color:var(--ink);font-size:14px;border-right:1px solid var(--line);padding-right:9px}
+.field input{border:none;outline:none;font-family:inherit;font-size:15px;width:100%;background:transparent;color:var(--ink)}
+.otpwrap{display:flex;gap:9px;justify-content:space-between;margin-bottom:6px}
+.otpwrap .d{flex:1;height:54px;border:1.5px solid var(--line);border-radius:13px;background:#fafdfb;
+  display:grid;place-items:center;font-size:22px;font-weight:800;color:var(--brand-dk)}
+.otpwrap .d.on{border-color:var(--brand);background:#fff}
+.or{display:flex;align-items:center;gap:10px;color:var(--ink-soft);font-size:12px;margin:16px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.roletabs{display:flex;gap:7px;margin-bottom:16px}
+.roletabs button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 6px;
+  font-family:inherit;font-size:11.5px;font-weight:700;color:var(--ink-soft);cursor:pointer;line-height:1.3}
+.roletabs button.on{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-dk)}
+.roletabs button .e{display:block;font-size:17px;margin-bottom:3px}
+
+/* feed */
+.welcome{background:linear-gradient(120deg,#1f8a70,#166953);border-radius:18px;padding:16px;color:#fff;margin-bottom:14px;position:relative;overflow:hidden}
+.welcome h3{font-size:17px;font-weight:800}
+.welcome p{font-size:12.5px;color:#cdeee2;margin-top:3px}
+.welcome .chip{position:absolute;top:14px;right:14px;font-size:10.5px;font-weight:700;background:rgba(255,255,255,.18);padding:5px 10px;border-radius:999px}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:14px 0 6px}
+.quick button{background:#fff;border:1px solid var(--line);border-radius:15px;padding:12px 4px 9px;
+  font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;transition:.15s}
+.quick button:hover{border-color:var(--brand);transform:translateY(-2px)}
+.quick .qi{font-size:21px}
+.quick small{font-size:10px;font-weight:700;color:var(--ink-soft);line-height:1.1;text-align:center}
+
+.post{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.post .head{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.post .head .who{font-weight:700;font-size:13.5px}
+.post .head .meta{font-size:11px;color:var(--ink-soft)}
+.post .txt{font-size:13.5px;line-height:1.5;color:#27332e}
+.post .img{margin-top:10px;height:120px;border-radius:13px;background:linear-gradient(120deg,#cfe7df,#a7d3c4);display:grid;place-items:center;font-size:30px}
+.post .act{display:flex;gap:18px;margin-top:11px;padding-top:11px;border-top:1px solid var(--line);font-size:12px;font-weight:600;color:var(--ink-soft)}
+.post .act span{cursor:pointer;display:flex;gap:5px;align-items:center}
+.post .act span:hover{color:var(--brand)}
+.ann{border-left:4px solid var(--accent);background:#fffaf0}
+.ann.urgent{border-left-color:var(--danger);background:#fff5f3}
+
+/* services */
+.svc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;gap:13px;align-items:center;margin-bottom:11px;cursor:pointer;transition:.15s}
+.svc:hover{border-color:var(--brand);transform:translateX(2px)}
+.svc .si{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:22px;flex:0 0 46px}
+.svc h4{font-size:14px;font-weight:700}
+.svc p{font-size:11.5px;color:var(--ink-soft);margin-top:2px;line-height:1.4}
+.svc .fee{font-size:10.5px;font-weight:800;margin-left:auto;text-align:right;flex:0 0 auto;color:var(--brand-dk)}
+
+/* product grid */
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.prod{background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.prod .ph{height:92px;display:grid;place-items:center;font-size:34px}
+.prod .pb{padding:9px 10px 11px}
+.prod h5{font-size:12.5px;font-weight:700;line-height:1.25}
+.prod .seller{font-size:10px;color:var(--ink-soft);margin-top:2px}
+.prod .pr{font-size:14px;font-weight:800;color:var(--brand-dk);margin-top:6px}
+.prod .pr small{font-size:10px;font-weight:700;color:#3aa17f}
+
+/* vote */
+.vopt{border:1.5px solid var(--line);border-radius:14px;padding:13px;margin-bottom:10px;cursor:pointer;transition:.15s;background:#fff}
+.vopt:hover{border-color:var(--brand)}
+.vopt.sel{border-color:var(--brand);background:var(--brand-soft)}
+.vopt .spread{margin-bottom:0}
+.vopt .nm{font-weight:700;font-size:13.5px}
+.vbar{height:7px;border-radius:99px;background:#eef2f0;margin-top:9px;overflow:hidden}
+.vbar i{display:block;height:100%;background:var(--brand);border-radius:99px}
+
+/* report */
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:13px}
+.kpi .k{background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px}
+.kpi .k b{font-size:21px;font-weight:800;letter-spacing:-.5px;display:block;color:var(--ink)}
+.kpi .k small{font-size:11px;color:var(--ink-soft);font-weight:600}
+.kpi .k .delta{font-size:10.5px;font-weight:800;margin-top:3px;display:inline-block}
+.up{color:#1f8a70}.down{color:#d65745}
+.bars{display:flex;align-items:flex-end;gap:7px;height:96px;padding:6px 2px 0}
+.bars .bcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end}
+.bars .bcol i{width:100%;background:linear-gradient(180deg,#2aa888,#166953);border-radius:6px 6px 0 0}
+.bars .bcol small{font-size:9px;color:var(--ink-soft);font-weight:700}
+
+/* manager */
+.mtile{background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px;margin-bottom:11px}
+.approw{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--line)}
+.approw:last-child{border-bottom:none}
+.approw .nm{font-weight:700;font-size:13px}
+.approw .sub{font-size:11px;color:var(--ink-soft)}
+.approw .acts{margin-left:auto;display:flex;gap:6px}
+.iconbtn{width:34px;height:34px;border-radius:10px;border:none;cursor:pointer;font-size:15px;display:grid;place-items:center}
+.iconbtn.ok{background:var(--brand-soft);color:var(--brand-dk)}
+.iconbtn.no{background:#fbe7e3;color:#bb4633}
+
+/* line banner */
+.linebanner{background:linear-gradient(120deg,#06c755,#04a544);border-radius:16px;padding:14px;color:#fff;margin-bottom:13px;display:flex;gap:12px;align-items:center}
+.linebanner .li{width:40px;height:40px;border-radius:11px;background:rgba(255,255,255,.2);display:grid;place-items:center;font-weight:800;font-size:14px;flex:0 0 40px}
+.linebanner h4{font-size:13.5px;font-weight:800}
+.linebanner p{font-size:11px;color:#e4fff0;margin-top:1px}
+
+/* bottom nav */
+.tabbar{flex:0 0 auto;background:#fff;border-top:1px solid var(--line);display:flex;
+  padding:8px 6px calc(8px + env(safe-area-inset-bottom));}
+.tabbar button{flex:1;background:none;border:none;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:3px;color:#9aaaa3;padding:5px 0}
+.tabbar button.on{color:var(--brand)}
+.tabbar button .ti{font-size:20px;line-height:1}
+.tabbar button small{font-size:9.5px;font-weight:700}
+
+.empty{text-align:center;color:var(--ink-soft);padding:30px 10px;font-size:13px}
+.subtoast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#16241e;color:#fff;
+  padding:12px 18px;border-radius:13px;font-size:13px;font-weight:600;box-shadow:var(--shadow);z-index:200;
+  opacity:0;pointer-events:none;transition:.3s}
+.subtoast.show{opacity:1;transform:translateX(-50%) translateY(-6px)}
+.tback{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--brand-dk);cursor:pointer;margin-bottom:12px}
+.fab{position:absolute;right:16px;bottom:78px;width:54px;height:54px;border-radius:18px;background:var(--brand);
+  color:#fff;border:none;font-size:26px;cursor:pointer;box-shadow:0 12px 26px -8px rgba(31,138,112,.8);z-index:30}
+.note{font-size:11px;color:var(--ink-soft);text-align:center;margin-top:14px;line-height:1.5}
+.foot{text-align:center;color:#5e756b;font-size:12px;margin-top:26px}
+.foot b{color:#9fc7b8}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ PITCH COLUMN ============ -->
+  <section class="pitch">
+    <div class="brandrow">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>
+        </svg>
+      </div>
+      <div>
+        <div class="wordmark">Ruean<span>.</span></div>
+        <div class="tagline">เรือน · community living, connected</div>
+      </div>
+    </div>
+
+    <h1>One app for the whole <em>community</em>, from village to condo.</h1>
+    <p class="lead">Ruean turns Thai residential communities into connected digital neighborhoods — social feeds, announcements, services, voting and payments, all verified by household.</p>
+
+    <div class="hier">
+      <span class="node">Province</span><span class="arr">›</span>
+      <span class="node">District</span><span class="arr">›</span>
+      <span class="node">Sub-district</span><span class="arr">›</span>
+      <span class="node leaf">🏘 Village</span>
+      <span class="node leaf">🏢 Condo</span>
+    </div>
+
+    <div class="featgrid">
+      <div class="feat">
+        <span class="ico">💬</span><h4>Social & feed</h4>
+        <p>Posts, photos and a friendly community bot inside every group.</p>
+        <span class="tag">Bot inside group</span>
+      </div>
+      <div class="feat">
+        <span class="ico">📣</span><h4>Announcements</h4>
+        <p>Official notices on a dedicated, always-public page.</p>
+        <span class="tag">Dedicated page</span>
+      </div>
+      <div class="feat">
+        <span class="ico">🟢</span><h4>LINE Connect</h4>
+        <p>Login, notify and broadcast straight into LINE — where Thais already are.</p>
+        <span class="tag line">Key integration</span>
+      </div>
+      <div class="feat">
+        <span class="ico">🛒</span><h4>Marketplace</h4>
+        <p>Neighbor-to-neighbor e-commerce with zero platform fee.</p>
+        <span class="tag">No fee</span>
+      </div>
+      <div class="feat">
+        <span class="ico">🔧</span><h4>Home services</h4>
+        <p>Plumbing, electric, AC cleaning, gardening — vetted pros.</p>
+        <span class="tag amber">5% service fee</span>
+      </div>
+      <div class="feat">
+        <span class="ico">🧾</span><h4>Municipality bills</h4>
+        <p>Pay monthly common-fees in one tap via the aggregator.</p>
+        <span class="tag amber">1% aggregator</span>
+      </div>
+      <div class="feat">
+        <span class="ico">🗳</span><h4>Public vote</h4>
+        <p>Transparent community elections & participation.</p>
+        <span class="tag">PDPA-safe</span>
+      </div>
+      <div class="feat">
+        <span class="ico">📊</span><h4>Monthly report</h4>
+        <p>Auto-generated summary for managers and households.</p>
+        <span class="tag">Summary</span>
+      </div>
+    </div>
+
+    <div class="bizcard">
+      <h4>Business model</h4>
+      <div class="bizrow">
+        <div class="biz"><b>฿50<small style="font-size:12px"> /mo</small></b><small>per person · B2C subscription</small></div>
+        <div class="biz"><b>฿600<small style="font-size:12px"> /yr</small></b><small>2 months free</small></div>
+        <div class="biz"><b>100+</b><small>households per community</small></div>
+      </div>
+      <p style="font-size:11.5px;color:#9bb3aa;margin-top:13px;line-height:1.5">
+        <b style="color:#cfe0d9">B2B:</b> run your own community — manage it well and earn from member subscriptions (open community model).
+      </p>
+    </div>
+
+    <div class="foot">Interactive prototype · tap through the phone → · all data is mock</div>
+  </section>
+
+  <!-- ============ PHONE COLUMN ============ -->
+  <section class="phonecol">
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen">
+        <!-- status bar -->
+        <div class="status">
+          <span>9:41</span>
+          <div class="r"><span>📶</span><span>🔋</span></div>
+        </div>
+
+        <!-- LOGIN SCREEN -->
+        <div id="auth" class="login" style="display:none">
+          <div class="deco"></div>
+          <div class="hero">
+            <div class="biglogo">
+              <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>
+              </svg>
+            </div>
+            <h2>Ruean</h2>
+            <p class="th">บ้านเดียวกัน เชื่อมถึงกัน — your community in your pocket.</p>
+          </div>
+          <div class="sheet">
+            <h3>Welcome home</h3>
+            <p class="sub">Sign in to your community. Choose how you're joining:</p>
+            <div class="roletabs" id="roletabs">
+              <button data-role="manager"><span class="e">🛡️</span>Community<br>Manager</button>
+              <button data-role="owner" class="on"><span class="e">🏠</span>Household<br>Owner</button>
+              <button data-role="member"><span class="e">👤</span>Household<br>Member</button>
+            </div>
+
+            <div id="step-phone">
+              <div class="field">
+                <label>Mobile number</label>
+                <div class="inp"><span class="cc">+66</span><input id="tel" placeholder="08X XXX XXXX" value="081 234 5678" inputmode="tel"></div>
+              </div>
+              <p id="roleNote" class="note" style="text-align:left;margin:0 2px 14px">Owners are approved by the community manager.</p>
+              <button class="btn" onclick="sendOtp()">Send OTP</button>
+              <div class="or">or</div>
+              <button class="btn line" onclick="lineLogin()">🟢 Continue with LINE</button>
+            </div>
+
+            <div id="step-otp" style="display:none">
+              <div class="field">
+                <label>Enter the 6-digit code sent to <span id="otpTo">+66 81 234 5678</span></label>
+                <div class="otpwrap" id="otpDigits">
+                  <div class="d">2</div><div class="d">6</div><div class="d">0</div>
+                  <div class="d">6</div><div class="d on">_</div><div class="d">_</div>
+                </div>
+              </div>
+              <p class="note" style="text-align:left;margin:6px 2px 14px">Demo code prefilled. Resend in 0:24</p>
+              <button class="btn" onclick="verifyOtp()">Verify & enter</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- IN-APP HEADER -->
+        <div id="appbar" class="appbar" style="display:none">
+          <div class="ttl"><span class="dot"></span><span id="commName">Baan Suan Ruean</span></div>
+          <div class="icons">
+            <span title="Search">🔍</span>
+            <span title="LINE" onclick="go('line')">🟢</span>
+            <span title="Profile" onclick="logout()">👤</span>
+          </div>
+        </div>
+
+        <!-- BODY -->
+        <div id="bodyScroll" class="body" style="display:none">
+          <div id="view" class="view"></div>
+        </div>
+
+        <!-- FAB -->
+        <button id="fab" class="fab" style="display:none" onclick="composePost()">＋</button>
+
+        <!-- TAB BAR -->
+        <div id="tabbar" class="tabbar" style="display:none">
+          <button data-tab="feed" class="on" onclick="go('feed')"><span class="ti">🏠</span><small>Feed</small></button>
+          <button data-tab="services" onclick="go('services')"><span class="ti">🛍</span><small>Services</small></button>
+          <button data-tab="vote" onclick="go('vote')"><span class="ti">🗳</span><small>Vote</small></button>
+          <button data-tab="report" onclick="go('report')"><span class="ti">📊</span><small>Report</small></button>
+          <button data-tab="manage" onclick="go('manage')"><span class="ti">🛡️</span><small>Manage</small></button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="toast" class="subtoast"></div>
+
+<script>
+/* ---------------- state + mock data ---------------- */
+const state = { role:'owner', tab:'feed' };
+const roleMeta = {
+  manager:{label:'Community Manager', note:'Apply to manage — Ruean team reviews your community.', name:'Khun Anan (Manager)'},
+  owner:{label:'Household Owner', note:'Owners are approved by the community manager.', name:'Khun Ploy · House 42/7'},
+  member:{label:'Household Member', note:'Members are approved by the household owner.', name:'Nong Beam · House 42/7'}
+};
+const avatars = ['#1f8a70','#e8a13a','#4c7ef3','#d65745','#8b5cf6','#0ea5a3'];
+const av = (i,initials)=>`<div class="av" style="background:${avatars[i%avatars.length]}">${initials}</div>`;
+
+const posts = [
+  {t:'ann',urgent:true,who:'🛡️ Management',initials:'M',meta:'Pinned · 1h ago',txt:'น้ำประปาจะหยุดไหลชั่วคราว วันพรุ่งนี้ 09:00–12:00 เพื่อซ่อมท่อหลัก โปรดสำรองน้ำไว้ใช้ครับ',like:48,cmt:12},
+  {t:'ann',who:'🛡️ Management',initials:'M',meta:'Announcement · 5h ago',txt:'งานทำบุญหมู่บ้านประจำเดือน เสาร์นี้ 07:00 ที่ศาลากลางหมู่บ้าน ทุกครัวเรือนยินดีต้อนรับ 🙏',like:96,cmt:23,img:'🏡'},
+  {t:'post',who:'Khun Somchai · 12/3',initials:'S',meta:'2h ago',txt:'มีใครเก็บแมวสีส้มได้ไหมครับ หายแถวโซน C เมื่อเช้า 🐱 ใครพบเห็นรบกวนทักด้วยนะครับ',like:31,cmt:8,img:'🐱'},
+  {t:'post',who:'Ruean Bot 🤖',initials:'🤖',meta:'Community bot · 3h ago',txt:'สวัสดีตอนเช้าครับเพื่อนบ้าน! วันนี้มีบ้าน 3 หลังจ่ายค่าส่วนกลางแล้ว เหลืออีก 12 หลังในเดือนนี้ แตะปุ่ม Services เพื่อชำระได้เลย ✅',like:14,cmt:2},
+  {t:'post',who:'Khun Malee · 8/1',initials:'ML',meta:'Yesterday',txt:'ขายมะม่วงน้ำดอกไม้สวนตัวเอง หวานมาก 🥭 กิโลละ 60 บาท สนใจสั่งในหน้า Marketplace ได้เลยค่ะ',like:67,cmt:19,img:'🥭'}
+];
+
+const services = [
+  {i:'🔧',bg:'#e6f4ef',h:'Plumbing',p:'Leaks, pipes, water heaters',fee:'+5% fee'},
+  {i:'⚡',bg:'#fff3df',h:'Electrician',p:'Wiring, outlets, lighting',fee:'+5% fee'},
+  {i:'❄️',bg:'#e7f0ff',h:'AC Cleaning',p:'Service & deep-clean units',fee:'+5% fee'},
+  {i:'🌳',bg:'#eaf7ea',h:'Tree & Garden',p:'Trimming, landscaping',fee:'+5% fee'},
+  {i:'🧾',bg:'#fffaf0',h:'Municipality Bill',p:'Common fee · ฿1,500 due Jul 5',fee:'+1% aggr.'},
+  {i:'⚠️',bg:'#fdeeec',h:'File a Complaint',p:'Noise, parking, safety · PDPA',fee:'Free'}
+];
+
+const products = [
+  {e:'🥭',bg:'#fff3df',n:'Nam Dok Mai mango (1kg)',s:'Khun Malee · 8/1',p:'฿60'},
+  {e:'🍱',bg:'#e6f4ef',n:'Homemade lunch set',s:'Khun Nid · 5/2',p:'฿45'},
+  {e:'🪑',bg:'#e7f0ff',n:'Wooden chair, like new',s:'Khun Top · 14/9',p:'฿350'},
+  {e:'🧺',bg:'#eaf7ea',n:'Laundry pickup service',s:'Pim Laundry',p:'฿40/kg'},
+];
+
+const candidates = [
+  {nm:'Khun Anan Wattana',sub:'Current chairman · House 1/1',pct:46,sel:true},
+  {nm:'Khun Suda Phakdee',sub:'Treasurer · House 22/4',pct:34},
+  {nm:'Khun Wichai Sap',sub:'New candidate · House 9/3',pct:20},
+];
+
+/* ---------------- routing ---------------- */
+function show(el,on){document.getElementById(el).style.display = on?'':'none';}
+function startApp(){
+  ['appbar','bodyScroll','tabbar','fab'].forEach(e=>show(e,true));
+  show('auth',false);
+  document.getElementById('commName').textContent =
+     state.role==='manager' ? 'Baan Suan Ruean (Admin)' : 'Baan Suan Ruean';
+  // hide manage tab for non-managers
+  document.querySelector('[data-tab=manage]').style.display = state.role==='manager'?'':'none';
+  document.getElementById('fab').style.display = (state.tab==='feed')?'':'none';
+  go('feed');
+}
+function go(tab){
+  state.tab=tab;
+  document.querySelectorAll('.tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+  document.getElementById('fab').style.display = tab==='feed'?'':'none';
+  document.getElementById('bodyScroll').scrollTop=0;
+  render(tab);
+}
+function render(tab){
+  const v=document.getElementById('view');
+  v.style.animation='none'; void v.offsetWidth; v.style.animation='';
+  v.innerHTML = ({feed:feedView,services:servicesView,vote:voteView,report:reportView,manage:manageView,line:lineView})[tab]();
+}
+
+/* ---------------- views ---------------- */
+function feedView(){
+  return `
+  <div class="welcome">
+    <span class="chip">${roleMeta[state.role].label}</span>
+    <h3>Hi, ${roleMeta[state.role].name.split('·')[0].trim()} 👋</h3>
+    <p>Baan Suan Ruean · Nonthaburi · 128 households</p>
+  </div>
+  <div class="linebanner">
+    <div class="li">🟢</div>
+    <div><h4>LINE Connected</h4><p>Announcements now broadcast to your LINE too.</p></div>
+    <button class="btn sm" style="background:rgba(255,255,255,.22);width:auto" onclick="go('line')">Manage</button>
+  </div>
+  <div class="quick">
+    <button onclick="go('services')"><span class="qi">🛒</span><small>Market</small></button>
+    <button onclick="go('services')"><span class="qi">🔧</span><small>Services</small></button>
+    <button onclick="go('services')"><span class="qi">🧾</span><small>Pay bill</small></button>
+    <button onclick="go('vote')"><span class="qi">🗳</span><small>Vote</small></button>
+  </div>
+  <div class="sectitle">Community feed</div>
+  ${posts.map((p,i)=>postCard(p,i)).join('')}
+  `;
+}
+function postCard(p,i){
+  const cls = p.t==='ann' ? ('post ann'+(p.urgent?' urgent':'')) : 'post';
+  const badge = p.t==='ann' ? `<span class="pill ${p.urgent?'red':'amber'}" style="margin-left:6px">${p.urgent?'Urgent':'Official'}</span>`:'';
+  return `<div class="${cls}">
+    <div class="head">${av(i,p.initials)}
+      <div><div class="who">${p.who}${badge}</div><div class="meta">${p.meta}</div></div>
+    </div>
+    <div class="txt th">${p.txt}</div>
+    ${p.img?`<div class="img">${p.img}</div>`:''}
+    <div class="act">
+      <span onclick="like(this)">👍 <b>${p.like}</b></span>
+      <span>💬 ${p.cmt}</span>
+      <span style="margin-left:auto" onclick="toast('Shared to LINE 🟢')">🟢 Share</span>
+    </div>
+  </div>`;
+}
+function servicesView(){
+  return `
+  <div class="sectitle">🛒 Marketplace · <span style="color:#1f8a70">no platform fee</span></div>
+  <div class="pgrid">
+    ${products.map(p=>`<div class="prod">
+       <div class="ph" style="background:${p.bg}">${p.e}</div>
+       <div class="pb"><h5>${p.n}</h5><div class="seller th">${p.s}</div>
+       <div class="pr">${p.p} <small>· no fee</small></div></div>
+     </div>`).join('')}
+  </div>
+  <div class="sectitle" style="margin-top:18px">🔧 Home services & payments</div>
+  ${services.map(s=>`<div class="svc" onclick="toast('Opening ${s.h}…')">
+     <div class="si" style="background:${s.bg}">${s.i}</div>
+     <div><h4>${s.h}</h4><p>${s.p}</p></div>
+     <div class="fee">${s.fee}</div>
+   </div>`).join('')}
+  <p class="note">Marketplace is free for neighbors. Home services add 5%; municipality payments use a 1% aggregator fee.</p>
+  `;
+}
+function voteView(){
+  const total = candidates.reduce((a,c)=>a+c.pct,0);
+  return `
+  <div class="card" style="background:linear-gradient(120deg,#1f8a70,#166953);color:#fff;border:none">
+    <div class="spread"><span class="pill" style="background:rgba(255,255,255,.2);color:#fff">🗳 Live election</span>
+      <span style="font-size:11px;font-weight:700">Ends in 3 days</span></div>
+    <h3 style="margin-top:10px;font-size:17px">2026 Community Committee Chairman</h3>
+    <p style="font-size:12px;color:#cdeee2;margin-top:4px">One verified vote per household · results are anonymous & PDPA-compliant.</p>
+  </div>
+  <div class="sectitle">Candidates · 89 of 128 households voted</div>
+  ${candidates.map((c,i)=>`<div class="vopt ${c.sel?'sel':''}" onclick="pickVote(${i})">
+     <div class="spread"><div><div class="nm">${c.nm}</div><div class="muted" style="font-size:11.5px">${c.sub}</div></div>
+       <b style="color:#166953">${c.pct}%</b></div>
+     <div class="vbar"><i style="width:${c.pct}%"></i></div>
+   </div>`).join('')}
+  <button class="btn" onclick="toast('Vote cast & verified ✅')">Cast my vote</button>
+  <p class="note">Your identity is verified by household but never shown with your choice.</p>
+  `;
+}
+function reportView(){
+  return `
+  <div class="sectitle">📊 Monthly summary · June 2026</div>
+  <div class="kpi">
+    <div class="k"><small>Common fees collected</small><b>฿172,500</b><span class="delta up">▲ 94% of households</span></div>
+    <div class="k"><small>Outstanding</small><b>฿18,000</b><span class="delta down">12 households</span></div>
+    <div class="k"><small>Service requests</small><b>34</b><span class="delta up">▲ 6 vs May</span></div>
+    <div class="k"><small>Marketplace sales</small><b>฿41,200</b><span class="delta up">▲ 22%</span></div>
+  </div>
+  <div class="card">
+    <div class="spread"><b style="font-size:13.5px">Fee collection · last 6 months</b><span class="pill">฿</span></div>
+    <div class="bars">
+      ${[58,64,71,69,82,94].map((h,i)=>`<div class="bcol"><i style="height:${h}%"></i><small>${['J','F','M','A','M','J'][i]}</small></div>`).join('')}
+    </div>
+  </div>
+  <div class="card">
+    <b style="font-size:13.5px">Top community activity</b>
+    <div style="margin-top:11px;display:flex;flex-direction:column;gap:9px;font-size:13px">
+      <div class="spread"><span class="th">📣 Announcements posted</span><b>17</b></div>
+      <div class="spread"><span class="th">💬 Feed interactions</span><b>1,284</b></div>
+      <div class="spread"><span class="th">🗳 Active poll turnout</span><b>70%</b></div>
+      <div class="spread"><span class="th">⚠️ Complaints resolved</span><b>9 / 11</b></div>
+    </div>
+  </div>
+  <button class="btn ghost" onclick="toast('Report sent to all households via LINE 🟢')">Send report to households</button>
+  `;
+}
+function manageView(){
+  return `
+  <div class="sectitle">🛡️ Manager dashboard</div>
+  <div class="mtile">
+    <div class="spread"><b style="font-size:13.5px">Pending approvals</b><span class="pill amber">3 new</span></div>
+    <div style="margin-top:6px">
+      ${approval('Khun Jira','Owner · House 31/5 · +66 89 555 1212','J')}
+      ${approval('Khun Fa','Member of House 42/7 · +66 80 222 9090','F')}
+      ${approval('Khun Boon','Owner · House 7/2 · +66 81 777 3434','B')}
+    </div>
+  </div>
+  <div class="mtile">
+    <b style="font-size:13.5px">Community settings</b>
+    <div style="margin-top:11px;display:flex;flex-direction:column;gap:10px">
+      ${toggle('🟢 LINE broadcast for announcements',true)}
+      ${toggle('🤖 Ruean community bot in feed',true)}
+      ${toggle('🧾 Auto-remind unpaid common fees',true)}
+      ${toggle('🛒 Allow neighbor marketplace',false)}
+    </div>
+  </div>
+  <div class="mtile" style="background:linear-gradient(135deg,#e6f4ef,#fffaf0)">
+    <b style="font-size:13.5px">💡 B2B — earn from your community</b>
+    <p style="font-size:12px;color:#5b6b64;margin-top:6px;line-height:1.5">
+      128 households · 96 paid subscribers × ฿50/mo. Your community earns a revenue share when managed well.</p>
+    <div class="spread" style="margin-top:11px">
+      <div><b style="font-size:20px;color:#166953">฿4,800</b><small class="muted" style="display:block;font-size:11px">this month, before share</small></div>
+      <button class="btn sm" onclick="toast('Payout details opened')">View payouts</button>
+    </div>
+  </div>`;
+}
+function lineView(){
+  return `
+  <span class="tback" onclick="go('feed')">‹ Back</span>
+  <div class="card" style="background:linear-gradient(120deg,#06c755,#04a544);color:#fff;border:none;text-align:center;padding:24px">
+    <div style="width:60px;height:60px;border-radius:18px;background:rgba(255,255,255,.2);display:grid;place-items:center;margin:0 auto 12px;font-size:26px;font-weight:800">🟢</div>
+    <h3 style="font-size:18px">LINE Connect</h3>
+    <p style="font-size:12.5px;color:#e4fff0;margin-top:6px">Ruean is linked to your community's official LINE account.</p>
+  </div>
+  <div class="card">
+    <div style="display:flex;flex-direction:column;gap:13px;font-size:13px">
+      <div class="spread"><span class="th">🔔 Push announcements to LINE</span><span class="pill">On</span></div>
+      <div class="spread"><span class="th">💬 Reply to bot from LINE chat</span><span class="pill">On</span></div>
+      <div class="spread"><span class="th">🔐 Login with LINE ID</span><span class="pill">On</span></div>
+      <div class="spread"><span class="th">🧾 Bill reminders via LINE</span><span class="pill">On</span></div>
+    </div>
+  </div>
+  <button class="btn line" onclick="toast('Test message sent to LINE 🟢')">Send test broadcast</button>
+  <p class="note">LINE is the everyday channel in Thailand — Ruean meets residents where they already chat.</p>`;
+}
+function approval(nm,sub,initials){
+  return `<div class="approw">${av(nm.length,initials)}
+    <div><div class="nm">${nm}</div><div class="sub th">${sub}</div></div>
+    <div class="acts">
+      <button class="iconbtn no" onclick="this.closest('.approw').remove();toast('Declined')">✕</button>
+      <button class="iconbtn ok" onclick="this.closest('.approw').remove();toast('Approved ✅ OTP sent')">✓</button>
+    </div></div>`;
+}
+function toggle(label,on){
+  return `<div class="spread"><span class="th" style="font-size:12.5px">${label}</span>
+    <span class="pill ${on?'':'gray'}" onclick="this.classList.toggle('gray');this.textContent=this.classList.contains('gray')?'Off':'On'" style="cursor:pointer">${on?'On':'Off'}</span></div>`;
+}
+
+/* ---------------- interactions ---------------- */
+function pickVote(i){
+  candidates.forEach((c,j)=>c.sel=(i===j));
+  render('vote');
+}
+function like(el){const b=el.querySelector('b');b.textContent=+b.textContent+1;el.style.color='#1f8a70';}
+function composePost(){toast('New post composer (demo)');}
+let toastT;
+function toast(msg){
+  const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),1900);
+}
+
+/* ---------------- auth flow ---------------- */
+document.querySelectorAll('#roletabs button').forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll('#roletabs button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on'); state.role=b.dataset.role;
+    document.getElementById('roleNote').textContent=roleMeta[state.role].note;
+  };
+});
+function sendOtp(){
+  const tel=document.getElementById('tel').value||'08X XXX XXXX';
+  document.getElementById('otpTo').textContent='+66 '+tel.replace(/^0/,'');
+  show('step-phone',false);show('step-otp',true);
+}
+function verifyOtp(){ startApp(); }
+function lineLogin(){ toast('LINE verified 🟢'); setTimeout(startApp,500); }
+function logout(){
+  ['appbar','bodyScroll','tabbar','fab'].forEach(e=>show(e,false));
+  show('step-otp',false);show('step-phone',true);show('auth',true);
+}
+
+/* ---------------- boot ---------------- */
+show('auth',true);
+</script>
+</body>
+</html>
