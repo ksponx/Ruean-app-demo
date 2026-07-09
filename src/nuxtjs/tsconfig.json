@@ -1,3 +1,4 @@
 {
-    "extends": "./.nuxt/tsconfig.json"
+  // Nuxt generates .nuxt/tsconfig.json after `nuxt prepare` (runs on postinstall)
+  "extends": "./.nuxt/tsconfig.json"
 }

@@ -1,22 +1,15 @@
-# Nuxt dev/build outputs
+# Nuxt
+.nuxt
 .output
 .data
-.nuxt
-.nitro
-.cache
 dist
 
-# Node dependencies
+# deps
 node_modules
 
-# Logs
-logs
+# env / logs
+.env
 *.log
 
-# Misc
+# macOS
 .DS_Store
-
-# Local env files
-.env
-.env.*
-!.env.example

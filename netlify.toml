@@ -1,6 +1,9 @@
 [build]
-  command = "cd src/vanilla && yarn install && yarn build"
-  publish = "src/vanilla/dist"
+  command = "cd src/nuxtjs && npm install && npm run generate"
+  publish = "src/nuxtjs/.output/public"
+
+[build.environment]
+  NODE_VERSION = "20.18.0"
 
 [template.environment]
-  LIFF_ID = "Your LIFF ID which is aquired from LINE Dev Center"
+  NUXT_PUBLIC_LIFF_ID = "Your LIFF ID from the LINE Developers console"
