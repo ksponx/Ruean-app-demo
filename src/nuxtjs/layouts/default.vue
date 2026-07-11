@@ -1,13 +1,13 @@
 <script setup lang="ts">
-const { info } = useCommunity()
+const { viewMode } = useSession()
 </script>
 
 <template>
   <div class="shell">
-    <AppHeader :name="info.name" />
+    <AppHeader />
     <main class="scrollbody">
       <slot />
     </main>
-    <TabBar />
+    <BottomNav :key="viewMode" />
   </div>
 </template>

@@ -1,9 +1,15 @@
+# The Ruean LIFF app is now a full-stack Nuxt app (Nitro server API), so it must
+# be BUILT (not `nuxt generate`). Nitro auto-detects Netlify and emits the
+# serverless functions; with `base` set, output is relative to the app dir.
 [build]
-  command = "cd src/nuxtjs && npm install && npm run generate"
-  publish = "src/nuxtjs/.output/public"
+  base = "src/nuxtjs"
+  command = "npm install && npm run build"
+  publish = "dist"
 
 [build.environment]
   NODE_VERSION = "20.18.0"
 
 [template.environment]
   NUXT_PUBLIC_LIFF_ID = "Your LIFF ID from the LINE Developers console"
+  NUXT_JWT_SECRET = "A long random secret for signing sessions"
+  NUXT_DEMO_MODE = "false"

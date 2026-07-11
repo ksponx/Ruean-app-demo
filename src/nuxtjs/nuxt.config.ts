@@ -1,7 +1,7 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  // LIFF runs entirely client-side inside the LINE in-app browser,
-  // so we ship a static SPA (no server-side rendering).
+  // Nuxt full-stack: Vue SPA client + Nitro server API (server/api/**).
+  // SSR is off because the app boots inside the LINE in-app browser (LIFF).
   ssr: false,
   compatibilityDate: '2025-01-01',
   devtools: { enabled: false },
@@ -9,10 +9,16 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
 
   runtimeConfig: {
+    // ----- server-only -----
+    jwtSecret: 'dev-secret-change-me-in-production', // NUXT_JWT_SECRET
+    lineChannelId: '',                               // NUXT_LINE_CHANNEL_ID (id_token `aud`)
+    lineChannelAccessToken: '',                      // NUXT_LINE_CHANNEL_ACCESS_TOKEN (push)
+    promptpayId: '0899999999',                       // NUXT_PROMPTPAY_ID (PromptPay receiver)
+    demoMode: 'true',                                // NUXT_DEMO_MODE — accept demo logins, mock pushes
+    // ----- exposed to client -----
     public: {
-      // Set NUXT_PUBLIC_LIFF_ID in your .env (see .env.example).
-      // Leave empty to run in local "demo mode" without a real LIFF app.
-      liffId: ''
+      liffId: '',           // NUXT_PUBLIC_LIFF_ID
+      demoMode: 'true'      // NUXT_PUBLIC_DEMO_MODE
     }
   },
 
